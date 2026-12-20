@@ -171,3 +171,10 @@ table, th, td {
     font-size: 24px;
     font-weight: bold;
 }
+
+.credits {
+    max-width: 900px;
+    margin: 24px auto 40px;
+    font-size: 13px;
+    color: #555;
+}

@@ -1,5 +1,7 @@
 # Vox VT+ patches
 
+> **About this fork:** VTAmpTones is a fork of [Aonnghus/VTplus-patches](https://github.com/Aonnghus/VTplus-patches), live at https://markowsiak.github.io/VTAmpTones/. All credit for the original site goes to Aonnghus, and for the patch archive to Olaf Posdzech and ODNewTrix. Changes made here are also offered back upstream as pull requests. Not affiliated with or endorsed by Vox Amplification. The introduction below is the original author's.
+
 ## Introduction
 
 This repository contains the code of a website inspired by the work of Olaf Posdzech and ODNewTrix which is available [here](https://engon.de/sounds/vox_valvetronix_patches.htm).
