@@ -1,6 +1,8 @@
 # Vox VT+ patches
 
 > **About this fork:** VTAmpTones is a fork of [Aonnghus/VTplus-patches](https://github.com/Aonnghus/VTplus-patches), live at https://markowsiak.github.io/VTAmpTones/. All credit for the original site goes to Aonnghus, and for the patch archive to Olaf Posdzech and ODNewTrix. Changes made here are also offered back upstream as pull requests. Not affiliated with or endorsed by Vox Amplification. The introduction below is the original author's.
+>
+> **Added in this fork:** a view for the older VT series (VT15, VT30, VT50, VT100). Each VT+ patch is converted to that panel, with notes on what carried over exactly and what is only a close or rough match. The rules are in `assets/js/convert.js`; run `node scripts/test-convert.js` to test them.
 
 ## Introduction
 

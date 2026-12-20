@@ -3,3 +3,4 @@ Gemfile
 Gemfile.lock
 _site/
 vendor/
+.playwright-mcp/

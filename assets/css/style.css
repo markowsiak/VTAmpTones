@@ -1,180 +1,630 @@
-.all {
-    width: 100%;
-    height: 100%;
+:root {
+    --bg: #16171b;
+    --surface: #1f2126;
+    --surface-2: #272a31;
+    --line: #353944;
+    --text: #ece8dc;
+    --muted: #9c9a92;
+    --cream: #efe6c8;
+    --gold: #d4ad62;
+    --green: #5fd07a;
+    --amber: #f0b54a;
+    --red: #f0705f;
+    --radius: 12px;
 }
 
-div {
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a {
+    color: var(--gold);
+}
+
+.wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    padding: 28px 0 22px;
+    border-bottom: 3px solid var(--gold);
+    background: linear-gradient(180deg, #24262c, var(--bg));
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cream);
+}
+
+.site-header p {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+    padding: 20px 0 16px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.field-grow {
+    flex: 1 1 260px;
+}
+
+.field select,
+.field input {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.field select:focus-visible,
+.field input:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.count {
+    margin: 0 0 10px;
+    min-width: 90px;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Stage (selected patch) ---------- */
+
+.stage {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    scroll-margin-top: 96px;
+}
+
+.stage-head {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.stage h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--cream);
+    overflow-wrap: anywhere;
+}
+
+.patch-meta {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.badge {
+    flex: none;
+    padding: 4px 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.q-exact {
+    color: var(--green);
+}
+
+.q-close {
+    color: var(--amber);
+}
+
+.q-rough {
+    color: var(--red);
+}
+
+.patch-note {
+    margin: 16px 0 0;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.patch-note:empty,
+.patch-description:empty {
+    display: none;
+}
+
+.patch-description {
+    margin: 16px 0 0;
+    max-width: 75ch;
+}
+
+.patch-demo {
+    margin: 8px 0 0;
+}
+
+.convert {
+    margin-top: 20px;
+    padding: 16px 18px;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    background: var(--surface-2);
+}
+
+.convert h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.convert ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.convert li {
+    position: relative;
+    padding: 5px 0 5px 20px;
+    max-width: 80ch;
+}
+
+.convert li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.convert li span {
+    color: var(--text);
+}
+
+.convert-foot {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ---------- VT+ panel: a photo with knob images laid over it ----------
+   The positions below are in pixels on a fixed 1500px-wide stage, which
+   script.js scales down to fit the page. */
+
+.vtplus-wrap,
+.vt-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+.vtplus-size {
+    position: relative;
+    overflow: hidden;
+}
+
+.vtplus-stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1500px;
+    height: 313px;
+    transform-origin: 0 0;
+}
+
+.vtplus-stage div {
     position: absolute;
     display: flex;
 }
 
-.panel {
+.vtplus-stage .panel {
     width: 1500px;
-    height: auto;
     z-index: 1;
-    margin: 0 auto;
 }
 
-.panel img {
+.vtplus-stage .panel img {
     width: 100%;
-    height: 100%;
+    height: auto;
 }
 
-.overlay {
+.vtplus-stage .overlay {
     z-index: 10;
 }
 
-.knob {
+.vtplus-stage .knob {
     transform: rotate(30deg);
     max-width: 70px;
+    transition: transform 0.2s ease-out;
 }
 
-.amp {
+.vtplus-stage .amp {
     margin-left: 195px;
 }
 
-.led {
+.vtplus-stage .led {
     height: 18px;
 }
 
-.manual {
+.vtplus-stage .manual {
     margin-left: 92px;
     margin-top: 150px;
 }
 
-.led-amp {
+.vtplus-stage .led-amp {
     margin-left: 340px;
     margin-top: 15px;
 }
 
-.sound-settings {
+.vtplus-stage .sound-settings {
     margin-left: 405px;
 }
 
-.sound-settings .knob {
+.vtplus-stage .sound-settings .knob {
     margin-right: 74px;
 }
 
-.power {
+.vtplus-stage .power {
     margin-left: 1285px;
 }
 
-.amp, .sound-settings, .power {
+.vtplus-stage .amp,
+.vtplus-stage .sound-settings,
+.vtplus-stage .power {
     margin-top: 35px;
 }
 
-.second-row {
+.vtplus-stage .second-row {
     margin-top: 205px;
 }
 
-.second-row .knob {
-    transform: rotate(30deg);
-}
-
-.pedal {
+.vtplus-stage .pedal {
     margin-left: 600px;
 }
 
-.pedal .knob {
+.vtplus-stage .pedal .knob,
+.vtplus-stage .modulation .knob {
     margin-right: 75px;
 }
 
-.modulation {
+.vtplus-stage .modulation {
     margin-left: 915px;
 }
 
-.modulation .knob {
-    margin-right: 75px;
-}
-
-.reverb {
+.vtplus-stage .reverb {
     margin-left: 1285px;
 }
 
-.buttons {
-    display: block;
-    margin: 0 auto;
-    margin-top: 365px;
-    text-align: center;
-    width: 100%;
-    height: 100%;
-}
-
-.list {
-    position: absolute;
-    display: block;
-    margin-top: 415px;
-    text-align: center;
-    width: 100%;
-    height: 100%
-}
-
-.patch-details {
-    position: static;
-    display: block;
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.patch-details p {
-    margin: 0 0 12px;
-}
-
-.patch-note {
-    font-weight: bold;
-    color: #b00;
-}
-
-.overlay.no-settings {
+.stage.no-settings .vtplus-stage .overlay {
     visibility: hidden;
 }
 
-.panel.no-settings {
+.stage.no-settings .vtplus-stage .panel,
+.stage.no-settings .vt-wrap {
     filter: grayscale(1);
     opacity: 0.4;
 }
 
-tr.no-settings td:not(.patch-index) {
-    color: #777;
+/* ---------- VT series panel: drawn as SVG by script.js ---------- */
+
+.vt-wrap svg {
+    display: block;
+    width: 100%;
+    min-width: 900px;
+    height: auto;
 }
 
-.no-settings-tag {
-    font-size: 11px;
-    padding: 0 4px;
-    border: 1px solid #999;
-    border-radius: 3px;
-    white-space: nowrap;
+.vt-wrap .ptr {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.2s ease-out;
 }
 
-table, th, td {
-    border: 1px solid black;
+.vt-wrap text {
+    font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    fill: #d8d8d8;
+}
+
+.vt-wrap .t-title {
+    font-size: 21px;
+    fill: #fff;
+    letter-spacing: 0.04em;
+}
+
+.vt-wrap .t-small {
+    font-size: 13px;
+    fill: #a9a9a9;
+}
+
+.vt-wrap .t-dial {
+    font-size: 14.5px;
+    fill: #8b8b8b;
+}
+
+.vt-wrap .t-dial.on {
+    fill: #ffd77a;
+    font-size: 16px;
+}
+
+.vt-wrap .t-value {
+    font-size: 20px;
+    fill: #ffd77a;
+    font-variant-numeric: tabular-nums;
+}
+
+.vt-wrap .t-readout {
+    font-size: 15px;
+    fill: #ffd77a;
+}
+
+/* ---------- Factory song presets (VT series) ---------- */
+
+.songs {
+    margin-top: 16px;
+    padding: 14px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.songs summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--cream);
+}
+
+.songs p {
+    max-width: 80ch;
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.songs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 8px 32px;
+    margin-top: 12px;
+}
+
+.songs h3 {
+    margin: 0 0 4px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.songs ol {
+    margin: 0;
+    padding-left: 28px;
+}
+
+.songs li {
+    padding: 3px 0;
+}
+
+.songs li::marker {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.songs li span {
+    margin-left: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ---------- Patch list ---------- */
+
+.list {
+    margin-top: 24px;
+}
+
+table {
+    width: 100%;
     border-collapse: collapse;
-    margin: 0 auto;
+    table-layout: fixed;
+    font-size: 15px;
+}
+
+th:first-child {
+    width: 56px;
+}
+
+th:nth-child(4) {
+    width: 20%;
+}
+
+th {
+    position: sticky;
+    top: 98px;
+    z-index: 10;
+    padding: 10px 12px;
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+tbody tr {
+    cursor: pointer;
+}
+
+tbody tr:hover {
+    background: var(--surface);
+}
+
+tbody tr.selected {
+    background: #3a3222;
+    box-shadow: inset 3px 0 0 var(--gold);
 }
 
 .patch-index {
-    cursor: pointer;
-    font-weight: bold;
-    color: #0645ad;
+    color: var(--gold);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
-.patch-index:hover {
-    background: #ddd;
+tr.no-settings td:not(.patch-index) {
+    color: var(--muted);
 }
 
-.patch-name {
-    display: block;
-    position: absolute;
-    margin-top: 320px;
-    width: 100%;
+.no-settings-tag {
+    padding: 0 5px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.col-match {
+    display: none;
+    width: 80px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body.mode-vt .col-match {
+    display: table-cell;
+}
+
+.empty {
+    padding: 24px 0;
+    color: var(--muted);
     text-align: center;
-    font-size: 24px;
-    font-weight: bold;
 }
 
 .credits {
-    max-width: 900px;
-    margin: 24px auto 40px;
+    margin: 32px 0 48px;
+    color: var(--muted);
     font-size: 13px;
-    color: #555;
+}
+
+.credits p {
+    max-width: 80ch;
+    margin: 0;
+}
+
+@media (max-width: 720px) {
+    .site-header h1 {
+        font-size: 26px;
+    }
+
+    .stage {
+        padding: 14px;
+    }
+
+    .stage h2 {
+        font-size: 20px;
+    }
+
+    .count {
+        display: none;
+    }
+
+    /* Two stacked fields are too tall to pin to the top of a phone screen. */
+    .toolbar {
+        position: static;
+    }
+
+    th {
+        top: 0;
+    }
+
+    .stage {
+        scroll-margin-top: 8px;
+    }
+
+    /* Keep the list readable on a phone: name and artist only. */
+    th:nth-child(4),
+    td:nth-child(4) {
+        display: none;
+    }
+
+    td,
+    th {
+        padding: 8px;
+    }
+
+    th:first-child {
+        width: 44px;
+    }
+
+    .col-match {
+        width: 64px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .vtplus-stage .knob,
+    .vt-wrap .ptr {
+        transition: none;
+    }
 }

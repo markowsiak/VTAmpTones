@@ -21,6 +21,10 @@ jobs:
       - name: Validate patches CSV
         run: ruby scripts/validate-patches.rb
 
+      # Node is preinstalled on the runner; the tests use only its standard library.
+      - name: Test the VT series conversion
+        run: node scripts/test-convert.js
+
       # github-pages pins the same Jekyll version and plugins that GitHub Pages builds with.
       - name: Install Jekyll
         run: gem install --no-document github-pages

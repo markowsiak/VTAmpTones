@@ -1,94 +1,161 @@
 ---
 layout: default
-title: VOX VT+ patches
+title: "VT Amp Tones: patches for Vox VT+ and VT series amps"
+description: "Over 300 community patches for Vox VT+ amps, with the knob settings shown on the panel and converted for the older VT15, VT30, VT50 and VT100."
 ---
 
-<div class="all">
-    <div class="panel">
-        <img src="assets/images/panel.jpeg" alt="">
+<header class="site-header">
+    <div class="wrap">
+        <h1>VT Amp Tones</h1>
+        <p>{{ site.data.patches | size }} community patches for Vox VT+ amps, also converted for the VT15, VT30, VT50 and VT100.</p>
     </div>
-    <div class="overlay">
-        <div class="first-row">
-            <div class="led manual">
-                <img src="assets/images/red.png">
+</header>
+
+<main class="wrap">
+    <section class="toolbar" aria-label="Choose your amp and find a patch">
+        <label class="field">
+            <span>My amp</span>
+            <select id="select-amp">
+                <optgroup label="VT+ series">
+                    <option value="plus" data-watts="30" selected>VT20+</option>
+                    <option value="plus" data-watts="60">VT40+</option>
+                    <option value="plus" data-watts="120">VT80+</option>
+                    <option value="plus" data-watts="180">VT120+</option>
+                </optgroup>
+                <optgroup label="VT series">
+                    <option value="vt">VT15</option>
+                    <option value="vt">VT30</option>
+                    <option value="vt">VT50</option>
+                    <option value="vt">VT100</option>
+                </optgroup>
+            </select>
+        </label>
+        <label class="field field-grow">
+            <span>Find a patch</span>
+            <input type="search" id="search" placeholder="Song, artist or style, or a patch number" autocomplete="off">
+        </label>
+        <p class="count" id="count" aria-live="polite"></p>
+    </section>
+
+    <section class="stage" id="stage" aria-live="polite">
+        <div class="stage-head">
+            <div>
+                <h2 id="patch-name">Pick a patch</h2>
+                <p class="patch-meta" id="patch-meta">Choose one from the list below to see its settings on the panel.</p>
             </div>
-            <div class="led led-amp">
-                <img id="led-amp" src="assets/images/green.png">
-            </div>
-            <div class="amp">
-                <img class="knob" id="knob-amp" src="assets/images/knob.png" alt="">
-            </div>
-            <div class="sound-settings">
-                <img class="knob" id="gain" src="assets/images/knob.png" alt="">
-                <img class="knob" id="volume" src="assets/images/knob.png" alt="">
-                <img class="knob" id="treble" src="assets/images/knob.png" alt="">
-                <img class="knob" id="middle" src="assets/images/knob.png" alt="">
-                <img class="knob" id="bass" src="assets/images/knob.png" alt="">
-                <img class="knob" id="master" src="assets/images/knob.png" alt="">
-            </div>
-            <div class="power">
-                <img class="knob" id="power" src="assets/images/knob.png" alt="">
+            <span class="badge" id="patch-badge" hidden></span>
+        </div>
+
+        <div class="vtplus-wrap" id="vtplus-wrap">
+            <div class="vtplus-size" id="vtplus-size">
+                <div class="vtplus-stage" id="vtplus-stage">
+                    <div class="panel">
+                        <img src="assets/images/panel.jpeg" alt="Vox VT+ control panel" width="2425" height="506">
+                    </div>
+                    <div class="overlay">
+                        <div class="first-row">
+                            <div class="led manual">
+                                <img src="assets/images/red.png" alt="">
+                            </div>
+                            <div class="led led-amp">
+                                <img id="led-amp" src="assets/images/green.png" alt="">
+                            </div>
+                            <div class="amp">
+                                <img class="knob" id="knob-amp" src="assets/images/knob.png" alt="">
+                            </div>
+                            <div class="sound-settings">
+                                <img class="knob" id="gain" src="assets/images/knob.png" alt="">
+                                <img class="knob" id="volume" src="assets/images/knob.png" alt="">
+                                <img class="knob" id="treble" src="assets/images/knob.png" alt="">
+                                <img class="knob" id="middle" src="assets/images/knob.png" alt="">
+                                <img class="knob" id="bass" src="assets/images/knob.png" alt="">
+                                <img class="knob" id="master" src="assets/images/knob.png" alt="">
+                            </div>
+                            <div class="power">
+                                <img class="knob" id="power" src="assets/images/knob.png" alt="">
+                            </div>
+                        </div>
+                        <div class="second-row">
+                            <div class="pedal">
+                                <img class="knob" id="pedal-selector" src="assets/images/selector.png" alt="">
+                                <img class="knob" id="pedal-value" src="assets/images/selector.png" alt="">
+                            </div>
+                            <div class="modulation">
+                                <img class="knob" id="mod" src="assets/images/selector.png" alt="">
+                                <img class="knob" id="depth" src="assets/images/selector.png" alt="">
+                            </div>
+                            <div class="reverb">
+                                <img class="knob" id="reverb-selector" src="assets/images/selector.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="second-row">
-            <div class="pedal">
-                <img class="knob" id="pedal-selector" src="assets/images/selector.png" alt="">
-                <img class="knob" id="pedal-value" src="assets/images/selector.png" alt="">
-            </div>
-            <div class="modulation">
-                <img class="knob" id="mod" src="assets/images/selector.png" alt="">
-                <img class="knob" id="depth" src="assets/images/selector.png" alt="">
-            </div>
-            <div class="reverb">
-                <img class="knob" id="reverb-selector" src="assets/images/selector.png" alt="">
-            </div>
+
+        <div class="vt-wrap" id="vt-wrap" hidden></div>
+
+        <p class="patch-note" id="patch-note"></p>
+        <p class="patch-description" id="patch-description"></p>
+        <p class="patch-demo" id="patch-demo" hidden><a id="patch-demo-link" href="#" rel="noopener nofollow" target="_blank">Watch the demo video</a></p>
+
+        <div class="convert" id="convert" hidden>
+            <h3>How to set it on your amp</h3>
+            <ul id="convert-notes"></ul>
+            <p class="convert-foot">
+                <span class="q-exact">Green</span> is the same as the original, <span class="q-close">amber</span> is close and
+                <span class="q-rough">red</span> is a rough stand-in. Press MANUAL first so the knobs set the sound.
+                Master is the overall loudness, so set it to suit the room.
+            </p>
         </div>
-    </div>
-    <div class="patch-name" id="patch-name"></div>
-    <div class="buttons">
-        <select id="select-amp">
-            <option value="30" selected>VT20+</option>
-            <option value="60">VT40+</option>
-            <option value="120">VT80+</option>
-            <option value="180">VT120+</option>
-        </select>
-        <input type="text" maxlength="3" size="3" id="text">
-        <button type="button" id="click">Select</button>
-    </div>
-    <div class="list" id="list">
-        <div class="patch-details">
-            <p class="patch-note" id="patch-note"></p>
-            <p class="patch-description" id="patch-description"></p>
-        </div>
+    </section>
+
+    <details class="songs" id="songs" hidden>
+        <summary>22 song sounds already built into your amp</summary>
+        <p>
+            No dialling needed. Press PRESET until its light turns red, then choose the amp model: press the button beside
+            the amp dial to switch between bank A (green light) and bank B (red light), and turn the dial.
+        </p>
+        <div class="songs-grid" id="songs-grid"></div>
+    </details>
+
+    <section class="list" id="list">
         <table>
             <thead>
                 <tr>
-                    <th>Index</th>
+                    <th>#</th>
                     <th>Name</th>
-                    <th>Music style</th>
                     <th>Inspired by</th>
+                    <th>Style</th>
+                    <th class="col-match">Match</th>
                 </tr>
             </thead>
             <tbody>
                 {% for amp in site.data.patches %}
                 {% comment %}Some patches were recovered without their settings: those columns are all blank.{% endcomment %}
-                <tr{% unless amp["Amp style"] %} class="no-settings"{% endunless %}>
-                    <td class="patch-index" data-index="{{ forloop.index | minus: 1 }}">{{ forloop.index | minus: 1 }}</td>
+                <tr data-index="{{ forloop.index | minus: 1 }}"{% unless amp["Amp style"] %} class="no-settings"{% endunless %}>
+                    <td class="patch-index">{{ forloop.index | minus: 1 }}</td>
                     <td>{{ amp.Name }}{% unless amp["Amp style"] %} <span class="no-settings-tag">no settings</span>{% endunless %}</td>
-                    <td>{{ amp["Music style"] }}</td>
                     <td>{{ amp["Inspired by"] }}</td>
+                    <td>{{ amp["Music style"] }}</td>
+                    <td class="col-match"></td>
                 </tr>
                 {% endfor %}
             </tbody>
         </table>
-        <p class="credits">
+        <p class="empty" id="empty" hidden>No patches match that search.</p>
+    </section>
+
+    <footer class="credits">
+        <p>
             VTAmpTones is a fork of <a href="https://github.com/Aonnghus/VTplus-patches">Aonnghus/VTplus-patches</a>
             (<a href="https://aonnghus.github.io/VTplus-patches/">original site</a>), built on the patch archive recovered by
             Olaf Posdzech and ODNewTrix at <a href="https://engon.de/sounds/vox_valvetronix_patches.htm">engon.de</a>.
             Not affiliated with or endorsed by Vox Amplification.
         </p>
-    </div>
-</div>
+    </footer>
+</main>
+
 <script type="text/javascript">
     var arrayJSON = {{ site.data.patches | jsonify }}
 </script>
